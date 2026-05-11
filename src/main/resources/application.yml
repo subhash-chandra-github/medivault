@@ -1,0 +1,64 @@
+# =============================================================
+#  MediVault AI — Application Configuration
+#  File: src/main/resources/application.yml
+# =============================================================
+
+spring:
+
+  # ── Application Info ────────────────────────────────────────
+  application:
+    name: MediVault AI
+
+  # ── MySQL DataSource ─────────────────────────────────────────
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: true
+    properties:
+      hibernate.id.new_generator_mappings: false
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+  datasource:
+    url: jdbc:mysql://localhost:3306/medivault
+    username: root
+    password: subhash@6991
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB       # Max single file size
+      max-request-size: 25MB    # Max total request size
+
+  # ── Spring AI — Anthropic / Claude ──────────────────────────
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}   # Set via env variable — NEVER hard-code
+      chat:
+        options:
+          model: claude-3-5-sonnet-20241022
+          max-tokens: 4096
+          temperature: 0.1             # Low temperature = deterministic JSON output
+
+# ── JWT ────────────────────────────────────────────────────────
+jwt:
+  secret: bXlfc3VwZXJfc2VjcmV0X2tleV9mb3JfbWVkaXZhdWx0X2p3dF8yMDI2
+  expiration-ms: 86400000   # 24 hours
+
+# ── Server ─────────────────────────────────────────────────────
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# ── Logging ────────────────────────────────────────────────────
+logging:
+  level:
+    root: INFO
+    com.medivault: DEBUG
+    org.springframework.ai: INFO
+    org.springframework.web: INFO
